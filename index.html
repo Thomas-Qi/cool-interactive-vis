@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify Top Songs Explorer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<div class="page">
+  <header class="hero">
+    <h1>Spotify Top Songs Explorer</h1>
+    <p class="subtitle">
+      Explore how popularity relates to energy and danceability in top Spotify songs from 2010–2019.
+    </p>
+    <p class="helper">
+      Interactions: year filter, genre filter, artist selection, tooltip, click highlight, animated transitions.
+    </p>
+  </header>
+
+  <section class="controls">
+    <div class="control-block">
+      <label for="yearSlider">Show songs up to year: <span id="yearValue">2019</span></label>
+      <input type="range" id="yearSlider" min="2010" max="2019" value="2019" step="1" />
+    </div>
+
+    <div class="control-block">
+      <label>Genre Group</label>
+      <div class="custom-select" id="genreDropdown">
+        <button type="button" class="select-trigger" id="genreTrigger" aria-expanded="false">
+          <span id="genreTriggerText">All Genres</span>
+          <span class="select-arrow">▾</span>
+        </button>
+        <div class="select-menu hidden" id="genreMenu"></div>
+      </div>
+    </div>
+
+    <div class="control-block">
+      <label for="popSlider">Only show songs with popularity ≥ <span id="popValue">60</span></label>
+      <input type="range" id="popSlider" min="0" max="100" value="60" step="1" />
+      <div class="micro-help">Higher values keep only more popular songs.</div>
+    </div>
+
+    <div class="control-block">
+      <label>Choose Artist</label>
+      <div class="custom-select" id="artistDropdown">
+        <button type="button" class="select-trigger" id="artistTrigger" aria-expanded="false">
+          <span id="artistTriggerText">All Artists</span>
+          <span class="select-arrow">▾</span>
+        </button>
+        <div class="select-menu hidden" id="artistMenu"></div>
+      </div>
+    </div>
+
+    <div class="control-block button-row">
+      <button id="applyArtistBtn" class="secondary-btn">Apply Artist</button>
+      <button id="resetBtn">Reset</button>
+    </div>
+  </section>
+
+  <section class="summary-bar">
+    <div class="summary-card">
+      <div class="summary-label">Songs Shown</div>
+      <div class="summary-value" id="songsCount">0</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">Average Popularity</div>
+      <div class="summary-value" id="avgPopularity">0</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">Average Energy</div>
+      <div class="summary-value" id="avgEnergy">0</div>
+    </div>
+    <div class="summary-card">
+      <div class="summary-label">Top Song in Current View</div>
+      <div class="summary-value top-song" id="topSong">—</div>
+    </div>
+  </section>
+
+  <section class="main-layout">
+    <section class="main-card">
+      <svg id="chart" viewBox="0 0 1280 760" preserveAspectRatio="xMidYMid meet"></svg>
+      <div id="tooltip" class="tooltip hidden"></div>
+    </section>
+
+    <aside class="detail-card">
+      <h2>Selected Song</h2>
+      <div id="selectedSongPanel" class="selected-empty">
+        Click a circle to inspect one song in detail.
+      </div>
+    </aside>
+  </section>
+
+  <section class="notes-card">
+    <h2>What this visualization shows</h2>
+    <p>
+      Each circle is a song. The x-axis shows energy, the y-axis shows popularity,
+      circle size shows danceability, and color shows a simplified genre group.
+      Use the controls to explore trends, clusters, and outliers.
+    </p>
+  </section>
+
+  <section class="insight-card">
+    <h2>Quick Insights</h2>
+    <ul>
+      <li>Most songs cluster in high-energy, mid-to-high popularity ranges.</li>
+      <li>Pop songs dominate the dataset, but several Dance/Electronic tracks appear among the highest-energy songs.</li>
+      <li>A few low-energy songs still achieve very high popularity, forming interesting outliers.</li>
+    </ul>
+  </section>
+
+  <footer class="footer">
+    <p>
+      Data source: public “Top 50 Spotify music dataset (from 2010 to 2019)” GitHub Gist.
+    </p>
+    <p>
+      Prototype built with D3.js for an interactive visualization assignment.
+    </p>
+  </footer>
+</div>
+
+<script src="https://d3js.org/d3.v7.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
